@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Receipt &amp; Invoice Maker — Thermal 80mm/58mm, No Login | BuraqX POS</title>
+<meta name="description" content="Free online receipt &amp; invoice maker for restaurants &amp; retail. Print 80mm/58mm thermal receipts, pick your country's tax (VAT/GST/Sales Tax) or enter it manually, add your logo &amp; business details. No sign-up, works offline. Built by BuraqX POS.">
+<meta name="keywords" content="free receipt maker, free invoice generator, thermal receipt generator, 80mm receipt, 58mm receipt, pos receipt maker, restaurant receipt, vat receipt, gst receipt, food cost calculator">
+<link rel="canonical" href="https://buraqx.com/pos">
+<meta property="og:title" content="Free Receipt &amp; Invoice Maker — Thermal, No Login">
+<meta property="og:description" content="Make &amp; print 80mm/58mm thermal receipts and A4 invoices free. Any country's tax, your logo, offline. By BuraqX POS.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "BuraqX Free Receipt & Invoice Maker",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free online receipt and invoice maker with 80mm/58mm thermal printing, per-country tax, logo and offline support.",
+  "url": "https://buraqx.com/pos",
+  "author": { "@type": "Organization", "name": "BuraqX", "url": "https://buraqx.com" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="https://buraqx.com" target="_blank" rel="noopener">
+    <span class="logo"><b>B</b>uraq<b>X</b></span>
+    <span class="brand-sub">Receipt Maker</span>
+  </a>
+  <nav class="head-links">
+    <a href="https://buraqx.com/pos" target="_blank" rel="noopener">POS Features</a>
+    <a href="https://buraqx.com/pos#pricing" target="_blank" rel="noopener">Pricing</a>
+    <a class="cta-btn" href="https://buraqx.com/inquiry" target="_blank" rel="noopener">Get BuraqX POS →</a>
+  </nav>
+</header>
+
+<div class="freebar">
+  🔓 <strong>Free mode.</strong> Your business profile &amp; tax settings are saved in this browser.
+  <span>Line items reset on refresh — want to save your menu &amp; stock, go offline on a real terminal, KDS &amp; auto-cut?</span>
+  <a href="https://buraqx.com/pos" target="_blank" rel="noopener">See BuraqX POS →</a>
+</div>
+
+<main class="wrap">
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="build">🧾 Receipt / Invoice</button>
+    <button class="tab" data-tab="food">📊 Food Cost Calc</button>
+    <button class="tab" data-tab="profile">🏪 Business Profile</button>
+    <button class="tab" data-tab="settings">⚙️ Tax &amp; Settings</button>
+  </nav>
+
+  <!-- ================= BUILD ================= -->
+  <section id="tab-build" class="panel active">
+    <div class="builder">
+      <!-- left: controls -->
+      <div class="controls card">
+        <div class="seg">
+          <label><input type="radio" name="doctype" value="receipt" checked> Thermal receipt</label>
+          <label><input type="radio" name="doctype" value="invoice"> A4 invoice</label>
+        </div>
+
+        <div class="grid2">
+          <label class="fld">Doc #<input id="docNumber"></label>
+          <label class="fld">Date<input id="docDate" type="date"></label>
+        </div>
+        <label class="fld">Customer (optional)<input id="docCustomer" placeholder="Walk-in / name"></label>
+
+        <div class="items">
+          <div class="items-head">
+            <span>Items (<b id="itemCount">0</b>)</span>
+            <button id="addItem" class="btn-sm">+ Add item</button>
+          </div>
+          <table class="items-tbl">
+            <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th class="right">Amount</th><th></th></tr></thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid2">
+          <label class="fld">Discount
+            <select id="discType"><option value="none">None</option><option value="percent">Percent %</option><option value="flat">Flat amount</option></select>
+          </label>
+          <label class="fld">Value<input id="discValue" type="number" min="0" step="0.01" value="0" disabled></label>
+        </div>
+        <label class="fld">Service charge % (optional)<input id="servicePct" type="number" min="0" step="0.1" value="0"></label>
+        <label class="fld">Note / message (optional)<input id="docNote" placeholder="e.g. Dine-in · Table 5"></label>
+
+        <div id="thermalOnly" class="hint">Thermal width (80mm / 58mm) is set in <b>Tax &amp; Settings</b>.</div>
+
+        <div class="summary">
+          <div class="s-l"><span>Subtotal</span><span id="sumSub">—</span></div>
+          <div class="s-l"><span>Discount</span><span id="sumDisc">—</span></div>
+          <div class="s-l"><span>Service</span><span id="sumService">—</span></div>
+          <div class="s-l"><span id="sumTaxLabel">Tax</span><span id="sumTax">—</span></div>
+          <div class="s-grand"><span>TOTAL</span><span id="sumGrand">—</span></div>
+        </div>
+
+        <div class="actions">
+          <button id="printBtn" class="btn-primary">🖨️ Print / Save PDF</button>
+          <button id="clearBtn" class="btn-ghost">Clear</button>
+        </div>
+      </div>
+
+      <!-- right: live preview -->
+      <div class="preview-wrap">
+        <div class="preview-label">Live preview</div>
+        <div class="preview-stage">
+          <div id="print-root" class="paper paper-thermal w80"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOD COST ================= -->
+  <section id="tab-food" class="panel">
+    <div class="card narrow">
+      <h2>Food / product cost calculator</h2>
+      <p class="muted">Price your menu or products by target margin — or check the margin on a price you already charge.</p>
+      <label class="fld">Ingredient / unit cost<input id="fcCost" type="number" min="0" step="0.01" placeholder="e.g. 7.50"></label>
+      <label class="fld">Target food cost % <input id="fcTarget" type="number" min="1" max="99" step="1" placeholder="e.g. 30"></label>
+      <label class="fld">Your selling price (optional)<input id="fcPrice" type="number" min="0" step="0.01" placeholder="e.g. 25"></label>
+      <div id="fcOut" class="fc-out"></div>
+      <div class="upsell">Want this calculated automatically for every dish, with live stock deduction? That's <a href="https://buraqx.com/pos" target="_blank" rel="noopener">BuraqX POS</a>.</div>
+    </div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section id="tab-profile" class="panel">
+    <div class="card narrow">
+      <h2>Business profile <span class="saved-badge">saved in your browser</span></h2>
+      <label class="fld">Business name<input id="pfName" placeholder="Your Restaurant / Store"></label>
+      <div class="logo-row">
+        <div class="logo-prev" id="pfLogoPrev"></div>
+        <div>
+          <input id="pfLogo" type="file" accept="image/*">
+          <button id="pfLogoClear" class="btn-sm">Remove logo</button>
+          <div class="hint">PNG/JPG/SVG, max 500 KB. Shows on receipts &amp; invoices.</div>
+        </div>
+      </div>
+      <label class="fld">Address<input id="pfAddress" placeholder="Street, City, Country"></label>
+      <div class="grid2">
+        <label class="fld">Phone<input id="pfPhone"></label>
+        <label class="fld">Email<input id="pfEmail"></label>
+      </div>
+      <div class="grid2">
+        <label class="fld">Tax number label<input id="pfTaxLabel" placeholder="TRN / VAT No / GSTIN"></label>
+        <label class="fld">Tax number<input id="pfTaxNo"></label>
+      </div>
+      <label class="fld">Receipt footer message<input id="pfFooter" placeholder="Thank you — please come again!"></label>
+      <button id="saveProfile" class="btn-primary">Save profile</button>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="tab-settings" class="panel">
+    <div class="card narrow">
+      <h2>Tax &amp; settings <span class="saved-badge">saved in your browser</span></h2>
+      <label class="fld">Country (sets currency &amp; tax)
+        <select id="setCountry"></select>
+      </label>
+      <div class="grid2">
+        <label class="fld">Currency code<input id="setCurrency"></label>
+        <label class="fld">Symbol<input id="setSymbol"></label>
+      </div>
+      <div class="grid2">
+        <label class="fld">Tax label<input id="setTaxLabel" placeholder="VAT / GST / Sales Tax"></label>
+        <label class="fld">Tax rate %<input id="setTaxRate" type="number" min="0" step="0.1"></label>
+      </div>
+      <label class="chk"><input id="setTaxIncl" type="checkbox"> Prices already include tax (tax-inclusive)</label>
+      <label class="chk"><input id="setShowLogo" type="checkbox" checked> Show logo on documents</label>
+      <div class="fld">Thermal paper width
+        <div class="seg">
+          <label><input type="radio" name="paper" value="80" checked> 80 mm</label>
+          <label><input type="radio" name="paper" value="58"> 58 mm</label>
+        </div>
+      </div>
+      <button id="saveSettings" class="btn-primary">Save settings</button>
+      <p class="disclaimer">Tax rates are common defaults for convenience, not tax advice. Confirm your local rate and override it here if needed.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- SEO / funnel content -->
+<section class="pitch">
+  <div class="wrap">
+    <h2>A free receipt maker — from the people who build a real POS</h2>
+    <p>This tool is free because it's a taste of what <a href="https://buraqx.com/pos" target="_blank" rel="noopener">BuraqX POS</a> does every day across a 12-branch restaurant group. Make it yours: add your logo, pick your country's tax, and print to any 80mm or 58mm thermal printer — no account, nothing leaves your browser.</p>
+    <div class="pcards">
+      <div class="pcard"><h3>Here (free)</h3><ul><li>Unlimited receipts &amp; invoices</li><li>80/58mm thermal + A4 PDF</li><li>Any country's tax, or manual</li><li>Your logo &amp; business details saved</li><li>Food cost calculator</li></ul></div>
+      <div class="pcard hl"><h3>BuraqX POS (own it)</h3><ul><li>Save your <b>menu &amp; stock</b> — no reset</li><li>Works fully <b>offline</b> on a terminal</li><li>Kitchen Display (KDS), auto-cut, cash drawer</li><li>Inventory, reports, multi-branch</li><li><b>One-time licence — no monthly fees</b></li></ul><a class="cta-btn" href="https://buraqx.com/pos" target="_blank" rel="noopener">See POS &amp; pricing →</a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><strong>BuraqX Receipt Maker</strong> — free &amp; open source. Built by <a href="https://buraqx.com/pos" target="_blank" rel="noopener">BuraqX POS</a>, a product of Proxima Global Ventures FZC (UAE).</p>
+    <p class="foot-links">
+      <a href="https://buraqx.com" target="_blank" rel="noopener">buraqx.com</a> ·
+      <a href="https://buraqx.com/pos" target="_blank" rel="noopener">Restaurant &amp; Retail POS</a> ·
+      <a href="https://github.com/buraqxpos/buraqx-receipt-maker" target="_blank" rel="noopener">Source on GitHub</a>
+    </p>
+    <p class="muted small">© <span id="year"></span> Proxima Global Ventures FZC. This tool stores data only in your browser. No tracking, no sign-up.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/countries.js"></script>
+<script src="js/app.js"></script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+</script>
+</body>
+</html>

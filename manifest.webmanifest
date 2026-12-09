@@ -1,0 +1,13 @@
+{
+  "name": "BuraqX Free Receipt & Invoice Maker",
+  "short_name": "BuraqX Receipt",
+  "description": "Free offline receipt & invoice maker with 80mm/58mm thermal printing and per-country tax. By BuraqX POS.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
