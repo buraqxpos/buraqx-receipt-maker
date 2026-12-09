@@ -157,7 +157,7 @@
 
     return '<div class="r-head">' + bizBlock() + '</div>' +
       '<div class="r-meta">' +
-        '<div>Receipt #' + esc(doc.number) + '</div>' +
+        '<div>Receipt #: ' + esc(doc.number) + '</div>' +
         '<div>Date: ' + esc(doc.date) + '</div>' +
         (doc.customer ? '<div>Customer: ' + esc(doc.customer) + '</div>' : "") +
       '</div>' +
