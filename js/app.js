@@ -305,6 +305,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
   var toastT;
   function toast(msg) {
     var el = $("#toast"); el.textContent = msg; el.classList.add("show");
@@ -372,6 +379,23 @@
 
     // food cost
     ["fcCost", "fcTarget", "fcPrice"].forEach(function (id) { $("#" + id).addEventListener("input", calcFood); });
+
+    // copy buttons (kiosk command, etc.)
+    $$(".cmd-copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.querySelector(btn.getAttribute("data-copy"));
+        if (!el) return;
+        var text = el.textContent.trim();
+        function done() {
+          var old = btn.getAttribute("data-label") || "Copy";
+          btn.classList.add("copied"); btn.textContent = "Copied ✓";
+          setTimeout(function () { btn.classList.remove("copied"); btn.textContent = old; }, 1500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+    });
   }
 
   /* ---------------- Init ---------------- */
