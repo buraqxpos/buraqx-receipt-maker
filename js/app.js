@@ -158,7 +158,7 @@
     return '<div class="r-head">' + bizBlock() + '</div>' +
       '<div class="r-meta">' +
         '<div>Receipt #' + esc(doc.number) + '</div>' +
-        '<div>' + esc(doc.date) + '</div>' +
+        '<div>Date: ' + esc(doc.date) + '</div>' +
         (doc.customer ? '<div>Customer: ' + esc(doc.customer) + '</div>' : "") +
       '</div>' +
       '<table class="r-items"><tbody>' + rows + '</tbody></table>' +
@@ -190,7 +190,7 @@
         '<div class="inv-biz">' + bizBlock() + '</div>' +
         '<div class="inv-title"><h1>INVOICE</h1>' +
           '<div>#' + esc(doc.number) + '</div>' +
-          '<div>' + esc(doc.date) + '</div>' +
+          '<div>Date: ' + esc(doc.date) + '</div>' +
         '</div>' +
       '</div>' +
       (doc.customer ? '<div class="inv-billto"><strong>Bill to:</strong> ' + esc(doc.customer) + '</div>' : "") +
