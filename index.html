@@ -185,6 +185,23 @@
       </div>
       <button id="saveSettings" class="btn-primary">Save settings</button>
       <p class="disclaimer">Tax rates are common defaults for convenience, not tax advice. Confirm your local rate and override it here if needed.</p>
+
+      <details class="guide">
+        <summary>🖨️ Silent printing (no popup, straight to your printer) — setup</summary>
+        <div class="guide-body">
+          <p>For security, a browser can't list your PC's printers or print silently on its own — <strong>Print</strong> normally opens a dialog. To make it skip the dialog and go <strong>straight to your thermal printer</strong>, use Chrome's built-in kiosk-printing mode:</p>
+          <ol>
+            <li><strong>Make your thermal printer the Windows default.</strong><br>
+              <em>Settings → Bluetooth &amp; devices → Printers &amp; scanners →</em> pick your printer → <em>Set as default</em>. Also turn <strong>off</strong> "Let Windows manage my default printer".</li>
+            <li><strong>Close Chrome completely</strong> (all windows).</li>
+            <li><strong>Open the app in kiosk-printing mode.</strong> Press <kbd>Win</kbd>+<kbd>R</kbd> and run:
+              <code class="cmd">chrome.exe --kiosk-printing --app=https://buraqxpos.github.io/buraqx-receipt-maker/</code>
+              <span class="guide-note">Tip: make a desktop shortcut with this target so it's one double-click every time.</span></li>
+            <li>Done — now every <strong>Print</strong> prints instantly to your default (thermal) printer, <strong>no popup</strong>. 🎉</li>
+          </ol>
+          <p class="guide-note">Set the paper width (80/58&nbsp;mm) above to match your roll. The same <code>--kiosk-printing</code> flag works on macOS/Linux. To switch printers, just change the Windows default printer. Want true one-click printing with <strong>auto-cut &amp; cash-drawer</strong> and no setup at all? That's <a href="https://buraqx.com/pos" target="_blank" rel="noopener">BuraqX POS</a>.</p>
+        </div>
+      </details>
     </div>
   </section>
 
