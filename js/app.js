@@ -37,6 +37,7 @@
     discountType: "none", // none | percent | flat
     discountValue: 0,
     servicePct: 0,
+    delivery: 0,
     note: ""
   };
 
@@ -75,21 +76,22 @@
 
     var afterDisc = round(sub - disc);
     var service = round(afterDisc * (+doc.servicePct || 0) / 100);
+    var delivery = round(+doc.delivery || 0);
     var taxable = round(afterDisc + service);
 
     var rate = +settings.taxRate || 0;
     var tax, grand, net;
     if (settings.taxInclusive) {
-      // prices already include tax
+      // prices already include tax (delivery added on top, untaxed)
       tax = round(taxable - taxable / (1 + rate / 100));
       net = round(taxable - tax);
-      grand = taxable;
+      grand = round(taxable + delivery);
     } else {
       tax = round(taxable * rate / 100);
       net = taxable;
-      grand = round(taxable + tax);
+      grand = round(taxable + tax + delivery);
     }
-    return { sub: sub, disc: disc, service: service, net: net, tax: tax, grand: grand, rate: rate };
+    return { sub: sub, disc: disc, service: service, delivery: delivery, net: net, tax: tax, grand: grand, rate: rate };
   }
 
   /* ---------------- Items editor ---------------- */
@@ -126,6 +128,7 @@
     $("#sumSub").textContent = money(t.sub);
     $("#sumDisc").textContent = "-" + money(t.disc);
     $("#sumService").textContent = money(t.service);
+    $("#sumDelivery").textContent = money(t.delivery);
     $("#sumTax").textContent = money(t.tax);
     $("#sumTaxLabel").textContent = settings.taxLabel + " (" + t.rate + "%)" + (settings.taxInclusive ? " incl." : "");
     $("#sumGrand").textContent = money(t.grand);
@@ -161,6 +164,7 @@
         line("Subtotal", money(t.sub)) +
         (t.disc ? line("Discount", "-" + money(t.disc)) : "") +
         (t.service ? line("Service", money(t.service)) : "") +
+        (t.delivery ? line("Delivery", money(t.delivery)) : "") +
         line(settings.taxLabel + " " + t.rate + "%" + (settings.taxInclusive ? " (incl)" : ""), money(t.tax)) +
         '<div class="r-grand"><span>TOTAL</span><span>' + money(t.grand) + '</span></div>' +
       '</div>' +
@@ -194,6 +198,7 @@
         line("Subtotal", money(t.sub)) +
         (t.disc ? line("Discount", "-" + money(t.disc)) : "") +
         (t.service ? line("Service", money(t.service)) : "") +
+        (t.delivery ? line("Delivery", money(t.delivery)) : "") +
         line(settings.taxLabel + " (" + t.rate + "%)" + (settings.taxInclusive ? " incl." : ""), money(t.tax)) +
         '<div class="r-grand"><span>Total Due</span><span>' + money(t.grand) + '</span></div>' +
       '</div>' +
@@ -355,6 +360,7 @@
     $("#discType").addEventListener("change", function () { doc.discountType = this.value; $("#discValue").disabled = this.value === "none"; renderPreview(); });
     $("#discValue").addEventListener("input", function () { doc.discountValue = this.value; renderPreview(); });
     $("#servicePct").addEventListener("input", function () { doc.servicePct = this.value; renderPreview(); });
+    $("#deliveryCharge").addEventListener("input", function () { doc.delivery = this.value; renderPreview(); });
 
     // actions
     $("#printBtn").addEventListener("click", printDoc);

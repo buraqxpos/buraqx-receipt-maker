@@ -91,7 +91,10 @@
           </label>
           <label class="fld">Value<input id="discValue" type="number" min="0" step="0.01" value="0" disabled></label>
         </div>
-        <label class="fld">Service charge % (optional)<input id="servicePct" type="number" min="0" step="0.1" value="0"></label>
+        <div class="grid2">
+          <label class="fld">Service charge %<input id="servicePct" type="number" min="0" step="0.1" value="0"></label>
+          <label class="fld">Delivery charge<input id="deliveryCharge" type="number" min="0" step="0.01" value="0" placeholder="flat amount"></label>
+        </div>
         <label class="fld">Note / message (optional)<input id="docNote" placeholder="e.g. Dine-in · Table 5"></label>
 
         <div id="thermalOnly" class="hint">Thermal width (80mm / 58mm) is set in <b>Tax &amp; Settings</b>.</div>
@@ -100,6 +103,7 @@
           <div class="s-l"><span>Subtotal</span><span id="sumSub">—</span></div>
           <div class="s-l"><span>Discount</span><span id="sumDisc">—</span></div>
           <div class="s-l"><span>Service</span><span id="sumService">—</span></div>
+          <div class="s-l"><span>Delivery</span><span id="sumDelivery">—</span></div>
           <div class="s-l"><span id="sumTaxLabel">Tax</span><span id="sumTax">—</span></div>
           <div class="s-grand"><span>TOTAL</span><span id="sumGrand">—</span></div>
         </div>

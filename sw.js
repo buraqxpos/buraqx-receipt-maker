@@ -1,5 +1,5 @@
 /* BuraqX Receipt Maker — offline service worker (cache-first). */
-var CACHE = "bx-receipt-v4";
+var CACHE = "bx-receipt-v5";
 var ASSETS = [
   "./", "index.html", "css/styles.css",
   "js/app.js", "js/countries.js",
