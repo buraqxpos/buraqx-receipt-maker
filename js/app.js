@@ -145,6 +145,8 @@
       (p.taxNumber ? '<div class="r-line">' + esc(p.taxNumberLabel || "Tax No") + ': ' + esc(p.taxNumber) + '</div>' : "");
   }
 
+  // NOTE: the "Powered by BuraqX POS" credit (.r-brand) added at the end of the
+  // receipt and invoice is required by the licence — please keep it visible.
   function receiptHTML(t) {
     var rows = doc.items.map(function (it) {
       var amt = (+it.qty || 0) * (+it.price || 0);

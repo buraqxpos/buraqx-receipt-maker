@@ -56,6 +56,12 @@ Made by [BuraqX](https://buraqx.com) — the technology brand of **Proxima Globa
 Ventures FZC** (UAE Free Zone). We build [restaurant & retail POS](https://buraqx.com/pos),
 custom software, apps and automation.
 
-## License
+## License & attribution
 
-[MIT](LICENSE) — free to use, fork and adapt. Keep it kind. 🤝
+Licensed under the **[BuraqX Attribution License](LICENSE)** (based on MIT) —
+free to use, fork, adapt and even sell.
+
+**One condition:** keep the visible **"Powered by BuraqX POS"** credit (linking
+to <https://buraqx.com/pos>) in the receipts, invoices and page footer. It's
+already in the code — please don't remove it. That's the only "payment" for a
+free tool. 🤝
