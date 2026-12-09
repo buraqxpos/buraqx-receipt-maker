@@ -227,28 +227,76 @@
     window.print();
   }
 
-  /* ---------------- Food cost calculator ---------------- */
-  function calcFood() {
-    var cost = +$("#fcCost").value || 0;
-    var target = +$("#fcTarget").value || 0;
-    var price = +$("#fcPrice").value || 0;
-    var out = $("#fcOut");
-    var rows = [];
-    if (cost > 0 && target > 0) {
-      var suggested = round(cost / (target / 100));
-      rows.push(["Suggested menu price", money(suggested)]);
-      rows.push(["Gross profit / unit", money(suggested - cost)]);
-      rows.push(["Gross margin", (100 - target).toFixed(1) + "%"]);
+  /* ---------------- Recipe / dish cost calculator ---------------- */
+  var recipe = []; // not persisted (free tier)
+
+  function renderRcItems() {
+    var tb = $("#rcBody");
+    tb.innerHTML = "";
+    recipe.forEach(function (it, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input class="rc-name" data-i="' + i + '" value="' + esc(it.name) + '" placeholder="e.g. Chicken"></td>' +
+        '<td><input class="rc-qty" type="number" min="0" step="any" data-i="' + i + '" value="' + it.qty + '"></td>' +
+        '<td><input class="rc-unit" data-i="' + i + '" value="' + esc(it.unit) + '" placeholder="kg"></td>' +
+        '<td><input class="rc-cost" type="number" min="0" step="0.01" data-i="' + i + '" value="' + it.cost + '"></td>' +
+        '<td class="right rc-line">' + money((+it.qty || 0) * (+it.cost || 0)) + '</td>' +
+        '<td><button class="icon-btn rc-del" data-i="' + i + '" title="Remove">&times;</button></td>';
+      tb.appendChild(tr);
+    });
+    calcRecipe();
+  }
+  function addRcItem(name, qty, unit, cost) {
+    recipe.push({ name: name || "", qty: qty == null ? 1 : qty, unit: unit || "", cost: cost == null ? 0 : cost });
+    renderRcItems();
+  }
+  function singular(s) { s = (s || "").trim(); return s.slice(-1) === "s" ? s.slice(0, -1) : (s || "portion"); }
+
+  function calcRecipe() {
+    var sum = 0;
+    recipe.forEach(function (it) { sum += (+it.qty || 0) * (+it.cost || 0); });
+    var other = +$("#rcOther").value || 0;
+    var total = round(sum + other);
+    var yld = +$("#rcYield").value || 0;
+    var unitName = ($("#rcYieldUnit").value || "portions").trim() || "portions";
+    var target = +$("#rcTarget").value || 0;
+    var out = $("#rcOut");
+    if (total <= 0 || yld <= 0) {
+      out.innerHTML = '<p class="muted">Add ingredients and set how many ' + esc(unitName) + ' this batch makes.</p>';
+      return;
     }
-    if (cost > 0 && price > 0) {
-      var actual = cost / price * 100;
-      rows.push(["Food cost % at your price", actual.toFixed(1) + "%"]);
-      rows.push(["Profit / unit at your price", money(price - cost)]);
+    var one = singular(unitName);
+    var perPortion = round(total / yld);
+    var rows = [["Total batch cost", money(total), false],
+                ["Cost per " + one, money(perPortion), false]];
+    if (target > 0) {
+      var price = round(perPortion / (target / 100));
+      rows.push(["Suggested price per " + one, money(price), true]);
+      rows.push(["Profit per " + one, money(round(price - perPortion)), false]);
+      rows.push(["Gross margin", (100 - target).toFixed(0) + "%", false]);
+      rows.push(["Whole batch revenue", money(round(price * yld)), false]);
+      rows.push(["Whole batch profit", money(round(price * yld - total)), false]);
     }
-    if (!rows.length) { out.innerHTML = '<p class="muted">Enter ingredient cost + a target % (and/or your price).</p>'; return; }
+    var yourPrice = +$("#rcYourPrice").value || 0;
+    if (yourPrice > 0) {
+      rows.push(["Food cost % at your price", (perPortion / yourPrice * 100).toFixed(1) + "%", false]);
+      rows.push(["Profit per " + one + " at your price", money(round(yourPrice - perPortion)), false]);
+    }
     out.innerHTML = rows.map(function (r) {
-      return '<div class="fc-row"><span>' + r[0] + '</span><strong>' + r[1] + '</strong></div>';
+      return '<div class="fc-row' + (r[2] ? " fc-hl" : "") + '"><span>' + esc(r[0]) + '</span><strong>' + r[1] + '</strong></div>';
     }).join("");
+  }
+  function calcYieldHelper() {
+    var raw = +$("#rcRaw").value || 0, portion = +$("#rcPortion").value || 0;
+    var el = $("#rcYieldCalc"), btn = $("#rcApplyYield");
+    var unitName = ($("#rcYieldUnit").value || "portions").trim() || "portions";
+    if (raw > 0 && portion > 0) {
+      var pieces = Math.floor(raw / portion);
+      el.innerHTML = '= <strong>' + pieces + '</strong> ' + esc(unitName) + ' from this batch';
+      btn.disabled = false; btn.setAttribute("data-pieces", pieces);
+    } else {
+      el.textContent = "Enter both to see how many portions."; btn.disabled = true;
+    }
   }
 
   /* ---------------- Settings & Profile forms ---------------- */
@@ -385,8 +433,24 @@
     });
     $("#pfLogoClear").addEventListener("click", function () { profile.logo = ""; saveJSON(LS_PROFILE, profile); syncProfileForm(); renderPreview(); });
 
-    // food cost
-    ["fcCost", "fcTarget", "fcPrice"].forEach(function (id) { $("#" + id).addEventListener("input", calcFood); });
+    // recipe calculator
+    $("#rcBody").addEventListener("input", function (e) {
+      var i = e.target.dataset.i; if (i == null) return; i = +i;
+      if (e.target.classList.contains("rc-name")) recipe[i].name = e.target.value;
+      if (e.target.classList.contains("rc-qty")) recipe[i].qty = e.target.value;
+      if (e.target.classList.contains("rc-unit")) recipe[i].unit = e.target.value;
+      if (e.target.classList.contains("rc-cost")) recipe[i].cost = e.target.value;
+      var tr = e.target.closest("tr");
+      if (tr) $(".rc-line", tr).textContent = money((+recipe[i].qty || 0) * (+recipe[i].cost || 0));
+      calcRecipe();
+    });
+    $("#rcBody").addEventListener("click", function (e) {
+      if (e.target.classList.contains("rc-del")) { recipe.splice(+e.target.dataset.i, 1); renderRcItems(); }
+    });
+    $("#rcAdd").addEventListener("click", function () { addRcItem("", 1, "", 0); var last = $$("#rcBody .rc-name").pop(); if (last) last.focus(); });
+    ["rcOther", "rcYield", "rcYieldUnit", "rcTarget", "rcYourPrice"].forEach(function (id) { $("#" + id).addEventListener("input", calcRecipe); });
+    ["rcRaw", "rcPortion", "rcYieldUnit"].forEach(function (id) { $("#" + id).addEventListener("input", calcYieldHelper); });
+    $("#rcApplyYield").addEventListener("click", function () { $("#rcYield").value = this.getAttribute("data-pieces") || ""; calcRecipe(); });
 
     // copy buttons (kiosk command, etc.)
     $$(".cmd-copy").forEach(function (btn) {
@@ -417,7 +481,13 @@
     // seed a couple of demo rows so the preview isn't empty on first load
     addItem("Chicken Biryani", 2, 25);
     addItem("Fresh Lime Soda", 2, 8);
-    calcFood();
+    // seed a realistic recipe example (5 kg biryani batch -> 20 plates)
+    $("#rcName").value = "Chicken Biryani — 5 kg batch";
+    $("#rcOther").value = "10";
+    $("#rcYield").value = "20";
+    addRcItem("Chicken", 2, "kg", 20);
+    addRcItem("Rice", 3, "kg", 5);
+    addRcItem("Oil, spices & extras", 1, "set", 15);
     $("#year").textContent = new Date().getFullYear();
   }
 

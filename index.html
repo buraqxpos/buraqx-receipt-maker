@@ -53,7 +53,7 @@
 
   <nav class="tabs">
     <button class="tab active" data-tab="build">🧾 Receipt / Invoice</button>
-    <button class="tab" data-tab="food">📊 Food Cost Calc</button>
+    <button class="tab" data-tab="food">📊 Recipe Cost</button>
     <button class="tab" data-tab="profile">🏪 Business Profile</button>
     <button class="tab" data-tab="settings">⚙️ Tax &amp; Settings</button>
   </nav>
@@ -124,16 +124,63 @@
     </div>
   </section>
 
-  <!-- ================= FOOD COST ================= -->
+  <!-- ================= RECIPE COST ================= -->
   <section id="tab-food" class="panel">
     <div class="card narrow">
-      <h2>Food / product cost calculator</h2>
-      <p class="muted">Price your menu or products by target margin — or check the margin on a price you already charge.</p>
-      <label class="fld">Ingredient / unit cost<input id="fcCost" type="number" min="0" step="0.01" placeholder="e.g. 7.50"></label>
-      <label class="fld">Target food cost % <input id="fcTarget" type="number" min="1" max="99" step="1" placeholder="e.g. 30"></label>
-      <label class="fld">Your selling price (optional)<input id="fcPrice" type="number" min="0" step="0.01" placeholder="e.g. 25"></label>
-      <div id="fcOut" class="fc-out"></div>
-      <div class="upsell">Want this calculated automatically for every dish, with live stock deduction? That's <a href="https://buraqx.com/pos" target="_blank" rel="noopener">BuraqX POS</a>.</div>
+      <h2>Recipe / dish cost calculator</h2>
+      <p class="muted">Add what goes into a batch, set how many portions it makes, and get your <strong>cost per plate</strong> + a suggested price. Works for a 5&nbsp;kg biryani batch, shawarma, pizza — anything.</p>
+
+      <label class="fld">Dish name (optional)<input id="rcName" placeholder="e.g. Chicken Biryani — 5 kg batch"></label>
+
+      <div class="items">
+        <div class="items-head"><span>Ingredients</span><button id="rcAdd" class="btn-sm">+ Add ingredient</button></div>
+        <table class="items-tbl rc-tbl">
+          <thead><tr><th>Ingredient <span class="th-opt">(optional)</span></th><th>Qty</th><th>Unit</th><th>Cost/unit</th><th class="right">Cost</th><th></th></tr></thead>
+          <tbody id="rcBody"></tbody>
+        </table>
+      </div>
+
+      <label class="fld">Other costs — gas, packaging, labour (optional)<input id="rcOther" type="number" min="0" step="0.01" value="0"></label>
+
+      <div class="grid2">
+        <label class="fld">This batch makes<input id="rcYield" type="number" min="1" step="1" value="1"></label>
+        <label class="fld">Portion name<input id="rcYieldUnit" value="portions"></label>
+      </div>
+
+      <details class="rc-helper">
+        <summary>🔢 Not sure how many? Work it out from weight (e.g. shawarma)</summary>
+        <div class="rc-helper-body">
+          <p class="hint">How many portions come out of your raw quantity — e.g. 1&nbsp;kg (1000&nbsp;g) chicken at 150&nbsp;g each.</p>
+          <div class="grid2">
+            <label class="fld">Total raw / usable qty<input id="rcRaw" type="number" min="0" step="0.01" placeholder="e.g. 1000"></label>
+            <label class="fld">Per portion<input id="rcPortion" type="number" min="0" step="0.01" placeholder="e.g. 150"></label>
+          </div>
+          <div class="rc-yieldrow">
+            <span id="rcYieldCalc" class="muted">Enter both to see how many portions.</span>
+            <button id="rcApplyYield" class="btn-sm" type="button" disabled>Use as batch yield ↑</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="grid2">
+        <label class="fld">Target food cost %<input id="rcTarget" type="number" min="1" max="99" step="1" value="30"></label>
+        <label class="fld">Your price / portion (optional)<input id="rcYourPrice" type="number" min="0" step="0.01" placeholder="check your margin"></label>
+      </div>
+
+      <div id="rcOut" class="fc-out"></div>
+
+      <div class="rc-pos">
+        <h3>⚡ In the full BuraqX POS, all of this is automatic</h3>
+        <p>This calculator is manual — one dish at a time. In <a href="https://buraqx.com/pos" target="_blank" rel="noopener">BuraqX POS</a> you set each menu item's recipe once, then it runs itself:</p>
+        <ul>
+          <li><strong>Every sale auto-deducts ingredients</strong> from your stock — no manual counting.</li>
+          <li><strong>Live food-cost % &amp; profit per dish</strong> — from real sales, not guesses.</li>
+          <li><strong>Low-stock &amp; wastage alerts</strong> before you run out mid-service.</li>
+          <li>Batch &amp; yield costing built in (5&nbsp;kg biryani → exact per-plate cost).</li>
+          <li>Daily cost-of-goods, best-sellers &amp; margin reports.</li>
+        </ul>
+        <a class="cta-btn" href="https://buraqx.com/pos" target="_blank" rel="noopener">See how BuraqX POS does it →</a>
+      </div>
     </div>
   </section>
 

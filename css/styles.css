@@ -154,6 +154,27 @@ h3{margin:.2rem 0}
 .fc-row strong{color:var(--accent)}
 .upsell{margin-top:16px;background:#fff1f4;border:1px solid #fecdd3;border-radius:10px;padding:12px;font-size:.86rem;color:#9f1239}
 
+/* recipe calculator */
+.rc-tbl .rc-qty{width:56px}.rc-tbl .rc-unit{width:54px}.rc-tbl .rc-cost{width:80px}
+.rc-tbl .rc-line{white-space:nowrap;font-variant-numeric:tabular-nums}
+.th-opt{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+.rc-helper{margin:2px 0 12px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;overflow:hidden}
+.rc-helper>summary{cursor:pointer;padding:10px 12px;font-size:.85rem;font-weight:600;list-style:none}
+.rc-helper>summary::-webkit-details-marker{display:none}
+.rc-helper>summary::before{content:"▸ ";color:var(--accent)}
+.rc-helper[open]>summary::before{content:"▾ "}
+.rc-helper-body{padding:2px 12px 12px}
+.rc-yieldrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px}
+.rc-yieldrow .btn-sm{flex:none}
+.fc-row.fc-hl{background:#fff1f4;border-radius:8px;padding:8px 10px}
+.rc-pos{margin-top:18px;background:linear-gradient(135deg,#0b0b0c,#1a0a0e);color:#e7e9ed;border-radius:14px;padding:18px}
+.rc-pos h3{color:#fff;margin:0 0 6px;font-size:1rem}
+.rc-pos p{color:#c9cace;font-size:.86rem;margin:0 0 10px}
+.rc-pos a{color:#fff}
+.rc-pos ul{margin:0 0 14px;padding-left:18px}
+.rc-pos li{color:#d7d8dd;font-size:.85rem;margin:6px 0}
+.rc-pos .cta-btn{display:inline-block}
+
 /* profile logo */
 .logo-row{display:flex;gap:16px;align-items:flex-start;margin:10px 0}
 .logo-prev{width:90px;height:90px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fafbfc;flex:none}
