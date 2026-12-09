@@ -204,17 +204,20 @@
 
   /* ---------------- Printing (thermal + A4) ---------------- */
   function printDoc() {
-    var size;
-    if (doc.type === "invoice") size = "A4";
-    else size = settings.paper + "mm auto";
+    if (!doc.items.length) { toast("Add at least one item first"); return; }
+    // Copy the live preview into a top-level print container (a direct child of
+    // <body>) so hiding the rest of the page can't hide the receipt.
+    var root = $("#print-root");
+    var mount = $("#print-mount");
+    mount.className = root.className;      // carry the paper-thermal/w80/a4 classes
+    mount.innerHTML = root.innerHTML;      // carry the rendered receipt/invoice
+    var size = doc.type === "invoice" ? "A4" : settings.paper + "mm auto";
     var margin = doc.type === "invoice" ? "14mm" : "3mm";
     var st = $("#print-size") || document.createElement("style");
     st.id = "print-size";
     st.textContent = "@page{size:" + size + ";margin:" + margin + ";}";
     document.head.appendChild(st);
-    document.body.classList.add("printing");
     window.print();
-    setTimeout(function () { document.body.classList.remove("printing"); }, 300);
   }
 
   /* ---------------- Food cost calculator ---------------- */

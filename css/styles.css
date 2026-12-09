@@ -188,11 +188,13 @@ h3{margin:.2rem 0}
 }
 
 /* ================= PRINT ================= */
+#print-mount{display:none}
 @media print{
-  body{background:#fff}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
   body>*{display:none!important}
-  #print-root{display:block!important;position:static;box-shadow:none!important;width:auto!important;color:#000}
-  .paper-thermal{font-size:12px;padding:0}
-  .paper-a4{width:auto;padding:0}
-  .r-logo{filter:grayscale(1)}
+  #print-mount{display:block!important;width:auto!important;color:#000}
+  #print-mount .paper{box-shadow:none!important;width:auto!important;max-width:none!important;margin:0!important}
+  #print-mount .paper-thermal{font-size:12px;padding:0}
+  #print-mount .paper-a4{padding:0}
+  #print-mount .r-logo{filter:grayscale(1)}
 }
